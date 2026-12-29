@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Performance Stack — Dominick Nola</title>
+  <meta
+    name="description"
+    content="Live Performance Stack by Dominick Nola — an interconnected suite of studio prep, real-time MIDI harmony, Pro DJ Link hardware control, and stage projection tools."
+  />
+  <meta property="og:title" content="Live Performance Stack" />
+  <meta
+    property="og:description"
+    content="Six interconnected live performance instruments and stage tools: Orbital Crate Miner, Spaceprint, Inessa, Orbital Console, Prolink Stage, and Sulu."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dominicknola.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="chassis">
+    <!-- Header -->
+    <header class="site-header" aria-label="Site header">
+      <div class="brand-block">
+        <div class="title-row">
+          <h1 id="page-title">LIVE PERFORMANCE STACK</h1>
+          <span class="status-led" aria-hidden="true"></span>
+        </div>
+        <p class="subtitle">01&ndash;06 // STUDIO, BOOTH &amp; STAGE ARCHITECTURE</p>
+      </div>
+
+      <div class="header-controls">
+        <nav class="stage-filter" id="stage-filter" aria-label="Filter by performance stage">
+          <button type="button" class="filter-btn is-active" data-stage="all" id="filter-all">
+            ALL <span class="filter-count">06</span>
+          </button>
+          <button type="button" class="filter-btn" data-stage="prep" id="filter-prep">
+            <span class="dot dot-teal" aria-hidden="true"></span>01 PREP
+          </button>
+          <button type="button" class="filter-btn" data-stage="perform" id="filter-perform">
+            <span class="dot dot-orange" aria-hidden="true"></span>02 PERFORM
+          </button>
+          <button type="button" class="filter-btn" data-stage="stage" id="filter-stage">
+            <span class="dot dot-ink" aria-hidden="true"></span>03 STAGE
+          </button>
+        </nav>
+
+        <a
+          href="https://github.com/DominickNola"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="profile-link"
+          id="github-profile-link"
+        >
+          <span>DOMINICKNOLA</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Signal Chain Schematic -->
+    <section class="signal-bay" aria-label="Live performance signal chain">
+      <div class="bay-topbar">
+        <div class="bay-label">
+          <span class="dot dot-orange" aria-hidden="true"></span>
+          <span>SIGNAL FLOW</span>
+        </div>
+        <p class="bay-hint">SELECT ANY MODULE TO HIGHLIGHT OR JUMP TO CARD</p>
+      </div>
+
+      <div class="signal-chain" id="signal-chain">
+        <!-- Input Waveform Glyph -->
+        <div class="io-glyph" aria-hidden="true">
+          <svg width="26" height="18" viewBox="0 0 26 18" fill="none">
+            <line x1="2" y1="6" x2="2" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="7" y1="3" x2="7" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="12" y1="5" x2="12" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="17" y1="2" x2="17" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="22" y1="7" x2="22" y2="11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="trace-arrow" aria-hidden="true">
+          <span class="trace-line"></span>
+          <span class="trace-head"></span>
+        </div>
+
+        <!-- Stage 01: PREP -->
+        <div class="chain-group" data-stage-group="prep">
+          <div class="chain-group-head">
+            <span class="group-index">01</span>
+            <span class="group-name">PREP</span>
+            <span class="group-meta">WAV &middot; IR &middot; GROOVE</span>
+          </div>
+          <div class="chain-nodes">
+            <button type="button" class="chain-node" data-target="orbital-crate-miner" id="node-orbital-crate-miner">
+              <span class="node-title">ORBITAL CRATE MINER</span>
+              <span class="node-pin pin-teal" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="chain-node" data-target="spaceprint" id="node-spaceprint">
+              <span class="node-title">SPACEPRINT</span>
+              <span class="node-pin pin-teal" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="trace-arrow trace-bridge" aria-hidden="true">
+          <span class="trace-tag">KITS &amp; IR</span>
+          <span class="trace-line"></span>
+          <span class="trace-head"></span>
+        </div>
+
+        <!-- Stage 02: PERFORM -->
+        <div class="chain-group" data-stage-group="perform">
+          <div class="chain-group-head">
+            <span class="group-index">02</span>
+            <span class="group-name">PERFORM</span>
+            <span class="group-meta">PRO DJ LINK &middot; MIDI</span>
+          </div>
+          <div class="chain-nodes">
+            <button type="button" class="chain-node" data-target="inessa-harmonic-workstation" id="node-inessa-harmonic-workstation">
+              <span class="node-title">INESSA WORKSTATION</span>
+              <span class="node-pin pin-orange" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="chain-node" data-target="djs-orbital-controller" id="node-djs-orbital-controller">
+              <span class="node-title">ORBITAL CONSOLE</span>
+              <span class="node-pin pin-orange" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="trace-arrow trace-bridge" aria-hidden="true">
+          <span class="trace-tag">CLOCK &amp; CUE</span>
+          <span class="trace-line"></span>
+          <span class="trace-head"></span>
+        </div>
+
+        <!-- Stage 03: STAGE -->
+        <div class="chain-group" data-stage-group="stage">
+          <div class="chain-group-head">
+            <span class="group-index">03</span>
+            <span class="group-name">STAGE</span>
+            <span class="group-meta">WEBGL2 &middot; P5.JS</span>
+          </div>
+          <div class="chain-nodes">
+            <button type="button" class="chain-node" data-target="prolink-stage" id="node-prolink-stage">
+              <span class="node-title">PROLINK STAGE</span>
+              <span class="node-pin pin-ink" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="chain-node" data-target="miami-night-out" id="node-miami-night-out">
+              <span class="node-title">SULU (MIAMI NIGHT OUT)</span>
+              <span class="node-pin pin-ink" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="trace-arrow" aria-hidden="true">
+          <span class="trace-line"></span>
+          <span class="trace-head"></span>
+        </div>
+
+        <!-- Output Projection Glyph -->
+        <div class="io-glyph" aria-hidden="true">
+          <svg width="26" height="18" viewBox="0 0 26 18" fill="none">
+            <rect x="2" y="3" width="22" height="12" rx="2" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="9" cy="9" r="2.2" stroke="currentColor" stroke-width="1.4" />
+            <path d="M14.5 11.5L17.5 7L20.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 6-Card Grid -->
+    <main aria-label="Live Performance Stack repositories">
+      <div class="stack-grid" id="stack-grid"></div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span class="footer-code">DOMINICKNOLA.GITHUB.IO</span>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <span>6 INTERCONNECTED LIVE PERFORMANCE TOOLS</span>
+      </div>
+      <div class="footer-right">
+        <span>ALL APPS LIVE ON GITHUB PAGES</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Full-size Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-head">
+        <div class="lightbox-meta">
+          <span class="lightbox-stage" id="lightbox-stage"></span>
+          <h2 id="lightbox-title"></h2>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">
+          ESC &times;
+        </button>
+      </div>
+      <div class="lightbox-screen">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-foot">
+        <p id="lightbox-desc"></p>
+        <div class="lightbox-actions">
+          <a id="lightbox-launch" class="btn-launch" href="#" target="_blank" rel="noopener noreferrer">
+            LAUNCH APP <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a id="lightbox-repo" class="btn-repo" href="#" target="_blank" rel="noopener noreferrer">
+            REPO
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
