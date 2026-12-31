@@ -1,4 +1,5 @@
 # Live Performance Stack
+<img width="810" height="1080" alt="IMG_3340" src="https://github.com/user-attachments/assets/d2b05755-0b09-40f1-a196-c714215dd8e9" />
 
 Overview and live booth launcher for Dominick Nola's interconnected live performance stack, hosted at **https://dominicknola.github.io/**.
 
